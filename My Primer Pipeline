@@ -1,0 +1,36 @@
+pipeline {
+    agent any
+    environment {
+        GITHUB_REPO="Ramses Perea"
+    }
+    stages {
+        stage("Saludo 1") {
+            steps {
+                echo "Hola desde el primer paso de la primer stage"
+            }
+        }
+        stage("Saludo 2") {
+            steps {
+                echo "Hola desde Saludo 2, paso 1"
+                echo "Hola desde Saludo 2, paso 2"
+            }
+        }
+        stage("Imprimir variable de entorno") {
+            steps {
+                echo "${env.GITHUB_REPO}"
+                echo "${GITHUB_REPO}"
+                echo "$GITHUB_REPO"
+                sh "echo 'Hola mundo'"
+            }
+        }
+        stage("Imprimir variable de entorno definida en System") {
+            steps {
+                echo "${env.ADMIN_NAME}"
+                echo "${ADMIN_NAME}"
+                echo "$ADMIN_NAME"
+                
+                sh "echo ${ADMIN_NAME}"
+            }
+        }
+    }
+}
